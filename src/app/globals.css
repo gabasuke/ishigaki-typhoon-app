@@ -3,25 +3,164 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --c-bg: #040d18;
+  --c-surface: #071528;
+  --c-card: #0a1e35;
+  --c-border: #1a3a5c;
+  --c-aqua: #00d4c8;
+  --c-aqua-dim: #007a73;
+  --c-text: #d9ecf7;
+  --c-muted: #567a96;
+  --c-safe: #00d47a;
+  --c-watch: #f59e0b;
+  --c-danger: #ef4444;
+  --c-accent: var(--c-aqua);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-noto), "Hiragino Sans", "Yu Gothic", sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Noise texture overlay for depth */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.018;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ocean gradient background */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 20% 0%, rgba(0, 60, 120, 0.18) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 180, 200, 0.08) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Card glass effect */
+@layer components {
+  .card-glass {
+    background: var(--c-card);
+    border: 1px solid var(--c-border);
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    position: relative;
+    overflow: hidden;
   }
+
+  .card-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.03) 0%,
+      transparent 50%
+    );
+    pointer-events: none;
+  }
+
+  .card-glow {
+    box-shadow: 0 0 0 1px rgba(0, 212, 200, 0.12),
+                0 4px 24px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .card-glow-danger {
+    box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.3),
+                0 4px 32px rgba(239, 68, 68, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .card-glow-watch {
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.3),
+                0 4px 32px rgba(245, 158, 11, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .data-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-muted);
+    font-family: var(--font-noto), sans-serif;
+  }
+
+  .data-value {
+    font-family: var(--font-oswald), sans-serif;
+    font-weight: 400;
+    color: var(--c-text);
+  }
+
+  /* Warning stripe animation */
+  .warning-stripe {
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.04) 10px,
+      rgba(255, 255, 255, 0.04) 20px
+    );
+    animation: stripe-scroll 1.5s linear infinite;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-border);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--c-muted);
+}
+
+/* Horizontal snap scroll strip — hide scrollbar on mobile */
+.snap-x::-webkit-scrollbar {
+  display: none;
+}
+.snap-x {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Stagger animation helpers */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+
+/* Page entry animation */
+@keyframes page-fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter {
+  animation: page-fade-up 0.45s ease-out both;
 }
