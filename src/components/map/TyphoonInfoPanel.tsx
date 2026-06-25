@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { TyphoonData } from "@/types";
-import { Wind, Gauge, Navigation, Clock, ExternalLink, Info } from "lucide-react";
+import { Wind, Gauge, Navigation, Clock } from "lucide-react";
 
 interface Props {
   typhoons: TyphoonData[];

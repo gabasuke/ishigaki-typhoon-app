@@ -19,7 +19,6 @@ export async function sendAlertEmail(props: AlertEmailProps) {
     ? "【石垣島台風情報】⚠ 台風警報が発令されました"
     : "【石垣島台風情報】気象注意報が発令されました";
 
-  const warningList = warnings.map((w) => `・${w.name}（${w.status}）`).join("\n");
   const tripPeriod = `${new Date(startDate).toLocaleDateString("ja-JP")} 〜 ${new Date(endDate).toLocaleDateString("ja-JP")}`;
 
   const htmlBody = `
